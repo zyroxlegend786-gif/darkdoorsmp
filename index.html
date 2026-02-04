@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DarkDoor SMP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#0b0f1a;
+  --text:#e5e7eb;
+  --card:#020617;
+}
+.light{
+  --bg:#ffffff;
+  --text:#0b0f1a;
+  --card:#f1f5f9;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial, Helvetica, sans-serif;
+  transition:0.3s;
+}
+
+/* HEADER */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 18px;
+}
+.title{
+  font-size:20px;
+  font-weight:bold;
+}
+.icon{
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* TOGGLE SWITCH */
+.toggle{
+  width:52px;
+  height:26px;
+  background:#334155;
+  border-radius:20px;
+  position:relative;
+  cursor:pointer;
+}
+.knob{
+  width:22px;
+  height:22px;
+  background:white;
+  border-radius:50%;
+  position:absolute;
+  top:2px;
+  left:2px;
+  transition:0.3s;
+}
+.light .knob{
+  left:28px;
+}
+
+/* MENU */
+.menu{
+  position:fixed;
+  top:0;
+  right:-100%;
+  width:70%;
+  height:100%;
+  background:var(--card);
+  padding:20px;
+  transition:0.3s;
+}
+.menu button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  background:none;
+  border:1px solid var(--text);
+  color:var(--text);
+  cursor:pointer;
+}
+
+/* PAGES */
+.page{
+  display:none;
+  min-height:100vh;
+  padding:40px 20px;
+  text-align:center;
+}
+.home{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+.card{
+  background:var(--card);
+  padding:18px;
+  border-radius:10px;
+  margin-top:18px;
+}
+footer{
+  margin-top:80px;
+  opacity:0.6;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="toggle" onclick="toggleTheme()">
+    <div class="knob"></div>
+  </div>
+
+  <div class="title">DarkDoor SMP</div>
+
+  <div class="icon" onclick="toggleMenu()">☰</div>
+</header>
+
+<!-- MENU -->
+<div class="menu" id="menu">
+  <h3>Menu</h3>
+  <button onclick="openPage('home')">Home</button>
+  <button onclick="openPage('discord')">Discord</button>
+  <button onclick="openPage('support')">Contact Support</button>
+  <button onclick="toggleMenu()">Close</button>
+</div>
+
+<!-- HOME -->
+<div class="page home" id="home" style="display:flex;">
+  <p>
+    I am a 13 yo teen hosting my own Minecraft Server  
+    on mobile using Termux.
+  </p>
+
+  <div class="card">
+    Server IP<br>
+    <strong>driver-les.gl.joinmc.link (Java)</strong>
+  </div>
+<footer>
+upi apexdev5137654@okhdfcbank donate 1$ (google pay)
+</footer>
+  
+<footer>
+    by Apex (Owner)<br>
+    © Greenmint Studios — All Rights Reserved
+   </footer>
+</div>
+
+<!-- DISCORD -->
+<div class="page" id="discord">
+  <h1>Join our Discord Servers</h1>
+
+  <div class="card">
+    <h3>greenmintstudios publixserver </h3>
+    <p>https://discord.gg/M9APMuFNYM</p>
+  </div>
+
+  <div class="card">
+    <h3>Guzarish (a fun gaming chilling dating server indian)</h3>
+    <p>https://discord.gg/2PDsKb783j</p>
+  </div>
+
+<div class="card">
+    <h3>darkdoor official server</h3>
+    <p>https://discord.gg/XV2tkmcUPq</p>
+  </div>
+
+  <footer>
+    by Apex (Owner)<br>
+    © Greenmint Studios — All Rights Reserved
+  </footer>
+</div>
+
+<!-- SUPPORT -->
+<div class="page" id="support">
+  <h1>contact email</h1>
+
+  <div class="card">
+    <p>workwithgreenmintstudio@zohomail.in</p>
+  </div>
+
+  <footer>
+    by Apex (Owner)<br>
+    © Greenmint Studios — All Rights Reserved
+  </footer>
+</div>
+
+<script>
+function toggleTheme(){
+  document.body.classList.toggle("light");
+}
+
+function toggleMenu(){
+  const m = document.getElementById("menu");
+  m.style.right = m.style.right === "0px" ? "-100%" : "0px";
+}
+
+function openPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+  document.getElementById(id).style.display="block";
+  toggleMenu();
+}
+</script>
+
+</body>
+</html>
